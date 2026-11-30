@@ -1,5 +1,27 @@
 # CHANGELOG
 
+## 1.4.0
+
+This release has 2 new features, 1 fix and 6 documentation changes. 6 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
+
+### New
+
+- **picker:** open a named picker by typing its trigger
+- **picker:** preview the highlighted note without closing the picker
+
+### Fixed
+
+- load again after an update or Hot Reload instead of failing on an already published API
+
+### Documentation
+
+- write bare command names as code
+- write command names as one code span
+- say the Open demo vault command is desktop-only
+- **readme:** refresh the See also section with the 2026-11-22 search
+- **readme:** switch to the listed-plugin badge line
+- **changelog:** describe what 1.0.0 shipped
+
 ## 1.3.1
 
 This release has 1 fix and 3 documentation changes. 2 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
