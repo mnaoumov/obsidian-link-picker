@@ -1,4 +1,5 @@
 import {
+  ContextId,
   evalInObsidian,
   pollInObsidian
 } from 'obsidian-integration-testing';
@@ -25,6 +26,11 @@ import {
  * through a closure variable, and the restore is a Node `finally` rather than an in-Obsidian one — which
  * is strictly safer, since a transport failure mid-flow no longer strands the vault on a setting it was
  * never asked for.
+ *
+ * **Config reloads are held off while the setting is toggled.** The save of a `setConfig` lands on disk a
+ * second later, and the file watcher then queues a config reload. On a slow Android device that reload
+ * gets through, reads the value saved first, and undoes the `setConfig` made since. The real
+ * `vault.reloadConfig` waits on a `ContextId`, because it has to survive between closures.
  */
 
 const PLUGIN_ID = 'link-picker';
@@ -50,6 +56,11 @@ const WAIT_TIMEOUT_IN_MILLISECONDS = 60_000;
  * losing the race to a bare vitest timeout.
  */
 const TEST_TIMEOUT_IN_MILLISECONDS = 300_000;
+
+interface SpellcheckSuiteContext {
+  // eslint-disable-next-line typescript-dev-toolkit/readonly-interface-members -- Written by the closure that holds the reloads off, read by the one that lets them through again.
+  originalReloadConfig?: () => void;
+}
 
 describe('spell checking the picker box', () => {
   it('follows the vault setting while a note can be named, and stops while it cannot', async () => {
@@ -98,7 +109,10 @@ describe('spell checking the picker box', () => {
     // The restore is in a `finally` because the integration suites share ONE Obsidian.
     // A failed read must not leave the next suite opening its box under a setting it never asked for.
     // The assertions sit inside it so each reading can be a `const` at the point it is taken.
+    const contextId = new ContextId<SpellcheckSuiteContext>();
     try {
+      await holdOffConfigReloads(contextId);
+
       await setSpellcheck(true);
       await openPicker();
       const whenSettingOn = await readSpellcheck();
@@ -123,6 +137,8 @@ describe('spell checking the picker box', () => {
       expect(whenSettingOff).toBe('false');
     } finally {
       await setSpellcheck(originalSpellcheck);
+      await letConfigReloadsThrough(contextId);
+      await contextId.dispose();
       await closePicker();
     }
   }, TEST_TIMEOUT_IN_MILLISECONDS);
@@ -183,6 +199,46 @@ async function closePicker(): Promise<void> {
     timeoutInMilliseconds: WAIT_TIMEOUT_IN_MILLISECONDS,
     timeoutMessage: 'the picker never closed',
     until: (isClosed: boolean): boolean => isClosed
+  });
+}
+
+/**
+ * Replaces `vault.reloadConfig` with an empty function, so no late reload can undo a `setConfig`.
+ *
+ * @param contextId - The context the real function is kept on.
+ */
+async function holdOffConfigReloads(contextId: ContextId<SpellcheckSuiteContext>): Promise<void> {
+  await evalInObsidian({
+    callback({ app, context }): void {
+      const { vault } = app;
+      context.originalReloadConfig = vault.reloadConfig.bind(vault);
+      vault.reloadConfig = (): void => {
+        // Held off until the suite is done with the setting.
+      };
+    },
+    contextId
+  });
+}
+
+/**
+ * Saves the setting as it now stands, then puts the real `vault.reloadConfig` back.
+ *
+ * Saved first, so that a reload let through later finds nothing newer on disk than what is in memory.
+ *
+ * @param contextId - The context the real function was kept on.
+ */
+async function letConfigReloadsThrough(contextId: ContextId<SpellcheckSuiteContext>): Promise<void> {
+  await evalInObsidian({
+    async callback({ app, context }): Promise<void> {
+      if (!context.originalReloadConfig) {
+        return;
+      }
+
+      const { vault } = app;
+      await vault.saveConfig();
+      vault.reloadConfig = context.originalReloadConfig;
+    },
+    contextId
   });
 }
 
