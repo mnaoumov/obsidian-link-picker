@@ -49,12 +49,12 @@ vi.mock('@mnaoumov/obsidian-lib/metadata-cache', async (importOriginal) => ({
   getFrontmatterSafe
 }));
 
-// eslint-disable-next-line import-x/first, import-x/imports-first -- vi.mock must precede imports.
+// eslint-disable-next-line import-x/first -- vi.mock must precede imports.
 import {
   PARENT_RELATIVE_PATH,
   SegmentMatchMode
 } from './item.ts';
-// eslint-disable-next-line import-x/first, import-x/imports-first -- vi.mock must precede imports.
+// eslint-disable-next-line import-x/first -- vi.mock must precede imports.
 import { LinkPickerModal } from './link-picker-modal.ts';
 
 /**
