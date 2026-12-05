@@ -26,3 +26,6 @@ dist
 /tsconfig.tsbuildinfo
 .claude/settings.local.json
 coverage
+
+# Demo film recordings (PNG frames); the encoded films in images/films are committed
+demo-films

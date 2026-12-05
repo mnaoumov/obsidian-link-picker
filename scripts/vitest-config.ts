@@ -20,7 +20,7 @@ const DEMO_VAULT_TEST_FILES = 'src/**/*.demo-vault.integration.test.ts';
  * capturing is an explicit operation (`npm run capture:screenshots`), not something every test run does,
  * and folding them in would rewrite the PNGs on every run and dirty the tree mid-release.
  */
-const DESKTOP_CAPTURE_TEST_FILES = 'src/**/*.desktop-capture.integration.test.ts';
+const SCREENSHOTS_CAPTURE_DESKTOP_TEST_FILES = 'src/**/screenshots.desktop-capture.integration.test.ts';
 const SCREENSHOTS_CAPTURE_ANDROID_TEST_FILES = 'src/**/screenshots.android-capture.integration.test.ts';
 
 /**
@@ -44,6 +44,22 @@ const SCREENSHOTS_CAPTURE_ANDROID_TEST_FILES = 'src/**/screenshots.android-captu
  * the listing shots on the 1344x2992 shared one, where they fail their own size assertion.
  */
 const CONTROL_STRIP_CAPTURE_TEST_FILES = 'src/**/control-strip.android-capture.integration.test.ts';
+
+/**
+ * The README's demo films, which write PNG frames into `demo-films/` for `encode-demo-films`
+ * (`npm run capture:films`).
+ *
+ * They share the `*.desktop-capture.` suffix with the desktop listing shots, so each of the two desktop
+ * capture projects names its FILE: refreshing the screenshots must not re-record the film, and the other
+ * way round.
+ */
+const FILMS_CAPTURE_DESKTOP_TEST_FILES = 'src/**/insert-link.desktop-capture.integration.test.ts';
+
+/**
+ * The film is one test of eight frames, each behind several round trips and a render settle, which is
+ * more than the desktop project's default budget for a single test.
+ */
+const FILMS_CAPTURE_TIMEOUT_IN_MILLISECONDS = 300_000;
 
 /**
  * The AVD the mobile shots are taken on: 900x1600 at density 320, which is exactly the size the community
@@ -93,8 +109,16 @@ export const config = defineObsidianPluginVitestConfig({
       {
         test: {
           ...context.desktop,
-          include: [DESKTOP_CAPTURE_TEST_FILES],
+          include: [SCREENSHOTS_CAPTURE_DESKTOP_TEST_FILES],
           name: 'capture-screenshots:desktop'
+        }
+      },
+      {
+        test: {
+          ...context.desktop,
+          include: [FILMS_CAPTURE_DESKTOP_TEST_FILES],
+          name: 'capture-films:desktop',
+          testTimeout: FILMS_CAPTURE_TIMEOUT_IN_MILLISECONDS
         }
       },
       {

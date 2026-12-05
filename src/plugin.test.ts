@@ -46,21 +46,21 @@ vi.mock('./command-handlers/picker-commands-component.ts', async () => {
   return { PickerCommandsComponent };
 });
 
-// eslint-disable-next-line import-x/first, import-x/imports-first -- vi.mock must precede imports.
+// eslint-disable-next-line import-x/first -- vi.mock must precede imports.
 import {
   LINK_PICKER_API_CONTRACT,
   LINK_PICKER_API_VERSION,
   LinkPickerApi
 } from './api/link-picker-api.ts';
-// eslint-disable-next-line import-x/first, import-x/imports-first -- vi.mock must precede imports.
+// eslint-disable-next-line import-x/first -- vi.mock must precede imports.
 import { PickerCommandsComponent } from './command-handlers/picker-commands-component.ts';
-// eslint-disable-next-line import-x/first, import-x/imports-first -- vi.mock must precede imports.
+// eslint-disable-next-line import-x/first -- vi.mock must precede imports.
 import { LinkPickerComponent } from './picker/link-picker-component.ts';
-// eslint-disable-next-line import-x/first, import-x/imports-first -- vi.mock must precede imports.
+// eslint-disable-next-line import-x/first -- vi.mock must precede imports.
 import { Plugin } from './plugin.ts';
-// eslint-disable-next-line import-x/first, import-x/imports-first -- vi.mock must precede imports.
+// eslint-disable-next-line import-x/first -- vi.mock must precede imports.
 import { PluginSettingsComponent } from './settings/plugin-settings-component.ts';
-// eslint-disable-next-line import-x/first, import-x/imports-first -- vi.mock must precede imports.
+// eslint-disable-next-line import-x/first -- vi.mock must precede imports.
 import { PickerTriggerEditorSuggest } from './trigger/picker-trigger-editor-suggest.ts';
 
 const PLUGIN_MANIFEST: PluginManifest = {
