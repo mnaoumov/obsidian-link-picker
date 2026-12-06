@@ -23,6 +23,7 @@
     "capture:control-strip": "jiti scripts/capture-control-strip.ts",
     "capture:films": "jiti scripts/capture-films.ts",
     "capture:screenshots": "jiti scripts/capture-screenshots.ts",
+    "check:dependencies": "jiti scripts/check-dependencies.ts",
     "commit": "jiti scripts/commit.ts",
     "dev": "jiti scripts/dev.ts",
     "find-overexposed": "jiti scripts/find-overexposed.ts",
@@ -87,5 +88,12 @@
     "obsidian-test-mocks": "^8.2.0",
     "sharp": "^0.35.6",
     "vitest": "^5.1.2"
+  },
+  "allowScripts": {
+    "@parcel/watcher": false,
+    "dprint": false,
+    "edgedriver": false,
+    "esbuild": false,
+    "geckodriver": false
   }
 }
