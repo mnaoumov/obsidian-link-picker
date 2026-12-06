@@ -1,3 +1,5 @@
+import type { VaultConfigOverride } from 'obsidian-integration-testing';
+
 import {
   ContextId,
   evalInObsidian,
@@ -22,15 +24,15 @@ import {
  *
  * **The waiting happens in NODE, and each closure below is milliseconds of DOM reading.** A single
  * `evalInObsidian` closure is capped at ~30s by the transport, so the flow's waits shared one budget
- * none of them could have. The vault setting's original value therefore rides through NODE rather than
- * through a closure variable, and the restore is a Node `finally` rather than an in-Obsidian one — which
- * is strictly safer, since a transport failure mid-flow no longer strands the vault on a setting it was
- * never asked for.
+ * none of them could have. The restore of the vault setting is therefore a Node `finally` rather than an
+ * in-Obsidian one — which is strictly safer, since a transport failure mid-flow no longer strands the
+ * vault on a setting it was never asked for.
  *
- * **Config reloads are held off while the setting is toggled.** The save of a `setConfig` lands on disk a
- * second later, and the file watcher then queues a config reload. On a slow Android device that reload
- * gets through, reads the value saved first, and undoes the `setConfig` made since. The real
- * `vault.reloadConfig` waits on a `ContextId`, because it has to survive between closures.
+ * **The setting is set through the harness's `useVaultConfig`, never a bare `setConfig`.** The save of a
+ * `setConfig` lands on disk a second later, and the file watcher then queues a config reload. On a slow
+ * Android device that reload gets through, reads the value saved first, and undoes the `setConfig` made
+ * since. The override holds config reloads off while it is installed, and its `restore()` puts the value
+ * the vault was found with back. It is kept on a `ContextId`, because it has to survive between closures.
  */
 
 const PLUGIN_ID = 'link-picker';
@@ -58,21 +60,14 @@ const WAIT_TIMEOUT_IN_MILLISECONDS = 60_000;
 const TEST_TIMEOUT_IN_MILLISECONDS = 300_000;
 
 interface SpellcheckSuiteContext {
-  // eslint-disable-next-line typescript-dev-toolkit/readonly-interface-members -- Written by the closure that holds the reloads off, read by the one that lets them through again.
-  originalReloadConfig?: () => void;
+  // eslint-disable-next-line typescript-dev-toolkit/readonly-interface-members -- Written by the closure that sets the setting, read by the one that restores it.
+  override?: VaultConfigOverride;
 }
 
 describe('spell checking the picker box', () => {
   it('follows the vault setting while a note can be named, and stops while it cannot', async () => {
     const stamp = `${Date.now().toString()}-${Math.floor(Math.random() * 1000).toString()}`;
     const sourcePath = `Source-${stamp}.md`;
-
-    const originalSpellcheck = await evalInObsidian({
-      callback({ app }): unknown {
-        return app.vault.getConfig('spellcheck');
-      },
-      input: {}
-    });
 
     await pollInObsidian({
       input: { sourcePath },
@@ -111,9 +106,7 @@ describe('spell checking the picker box', () => {
     // The assertions sit inside it so each reading can be a `const` at the point it is taken.
     const contextId = new ContextId<SpellcheckSuiteContext>();
     try {
-      await holdOffConfigReloads(contextId);
-
-      await setSpellcheck(true);
+      await setSpellcheck(contextId, true);
       await openPicker();
       const whenSettingOn = await readSpellcheck();
 
@@ -125,7 +118,7 @@ describe('spell checking the picker box', () => {
 
       await closePicker();
 
-      await setSpellcheck(false);
+      await setSpellcheck(contextId, false);
       await openPicker();
       const whenSettingOff = await readSpellcheck();
       await closePicker();
@@ -136,8 +129,7 @@ describe('spell checking the picker box', () => {
       expect(whenToggledBack).toBe('true');
       expect(whenSettingOff).toBe('false');
     } finally {
-      await setSpellcheck(originalSpellcheck);
-      await letConfigReloadsThrough(contextId);
+      await restoreSpellcheck(contextId);
       await contextId.dispose();
       await closePicker();
     }
@@ -203,46 +195,6 @@ async function closePicker(): Promise<void> {
 }
 
 /**
- * Replaces `vault.reloadConfig` with an empty function, so no late reload can undo a `setConfig`.
- *
- * @param contextId - The context the real function is kept on.
- */
-async function holdOffConfigReloads(contextId: ContextId<SpellcheckSuiteContext>): Promise<void> {
-  await evalInObsidian({
-    callback({ app, context }): void {
-      const { vault } = app;
-      context.originalReloadConfig = vault.reloadConfig.bind(vault);
-      vault.reloadConfig = (): void => {
-        // Held off until the suite is done with the setting.
-      };
-    },
-    contextId
-  });
-}
-
-/**
- * Saves the setting as it now stands, then puts the real `vault.reloadConfig` back.
- *
- * Saved first, so that a reload let through later finds nothing newer on disk than what is in memory.
- *
- * @param contextId - The context the real function was kept on.
- */
-async function letConfigReloadsThrough(contextId: ContextId<SpellcheckSuiteContext>): Promise<void> {
-  await evalInObsidian({
-    async callback({ app, context }): Promise<void> {
-      if (!context.originalReloadConfig) {
-        return;
-      }
-
-      const { vault } = app;
-      await vault.saveConfig();
-      vault.reloadConfig = context.originalReloadConfig;
-    },
-    contextId
-  });
-}
-
-/**
  * Runs the editor command and waits for the picker's box to come up.
  */
 async function openPicker(): Promise<void> {
@@ -281,15 +233,35 @@ async function readSpellcheck(): Promise<null | string> {
 }
 
 /**
- * Writes the vault's `Editor > Spellcheck` setting.
+ * Puts the vault's `Editor > Spellcheck` setting back as the suite found it, and lets config reloads
+ * through again.
  *
- * @param value - What to write, which on the restore is whatever the vault was found with.
+ * @param contextId - The context the override is kept on.
  */
-async function setSpellcheck(value: unknown): Promise<void> {
+async function restoreSpellcheck(contextId: ContextId<SpellcheckSuiteContext>): Promise<void> {
   await evalInObsidian({
-    callback({ app, value: spellcheck }): void {
-      app.vault.setConfig('spellcheck', spellcheck);
+    async callback({ context }): Promise<void> {
+      await context.override?.restore();
     },
-    input: { value }
+    contextId
+  });
+}
+
+/**
+ * Sets the vault's `Editor > Spellcheck` setting with config reloads held off.
+ *
+ * Installing an override restores the one installed before it, so the value the vault was found with is
+ * what {@link restoreSpellcheck} puts back.
+ *
+ * @param contextId - The context the override is kept on.
+ * @param isEnabled - Whether spell checking is to be on.
+ */
+async function setSpellcheck(contextId: ContextId<SpellcheckSuiteContext>, isEnabled: boolean): Promise<void> {
+  await evalInObsidian({
+    async callback({ context, isEnabled: spellcheck, lib: { useVaultConfig } }): Promise<void> {
+      context.override = await useVaultConfig({ values: { spellcheck } });
+    },
+    contextId,
+    input: { isEnabled }
   });
 }
