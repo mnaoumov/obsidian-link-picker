@@ -32,7 +32,7 @@ The documentation is an interactive demo vault, with buttons that set up each wa
 
 ### Navigating folders
 
-Typing `[[` searches the whole vault, which is the wrong question when you know the note lives under `Legal/Courts`. This picker lists one folder at a time: `Enter` on a folder steps into it, and `Enter` on `..` goes back up. View toggles add the notes of subfolders, show folders only, or preview the highlighted note. A folder's name and aliases come from its folder note, read from your existing [`folder-notes`](https://github.com/LostPaul/obsidian-folder-notes) setup.
+Typing `[[` searches the whole vault, which is the wrong question when you know the note lives under `Legal/Courts`. This picker lists one folder at a time: `Enter` on a folder steps into it, and `Enter` on `..` goes back up, and view toggles add the notes of subfolders, show folders only, or preview the highlighted note. A folder's name and aliases come from its folder note, read from your existing [`folder-notes`](https://github.com/LostPaul/obsidian-folder-notes) setup.
 
 <!-- markdownlint-disable MD033 -->
 
