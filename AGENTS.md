@@ -8,6 +8,10 @@ Open issues through the [issue forms](https://github.com/mnaoumov/obsidian-link-
 
 Filing from the CLI or the API (`gh issue create --body`, or an AI agent filing for you) skips the form, and `gh issue create --template` cannot load an issue form. In that case, open the matching form in [`.github/ISSUE_TEMPLATE/`](https://github.com/mnaoumov/obsidian-link-picker/tree/HEAD/.github/ISSUE_TEMPLATE), copy every field as a `### <label>` heading in the form's order, and fill in each one. Always state the plugin version, the Obsidian version and your operating system.
 
+## The documentation site is the demo vault
+
+`https://mnaoumov.dev/obsidian-link-picker/` is built from `demo-vault/` by `npm run docs:build` (`buildPluginDocsSite` from `@mnaoumov/obsidian-dev-toolkit/docs-site/plugin-docs-site`, configured in `scripts/docs-site-config.ts`), and deployed by `.github/workflows/build-pages.yml` on each release or a dispatch on `main`. A numbered vault-root note becomes `guides/<slug>/` with its number dropped (`04 Named pickers.md` is `guides/named-pickers/`), `00 Start.md` is the home page, and other notes are pages under `vault/`. Renaming a numbered note therefore moves its URL, which the README links to. The generated pages under `docs/src/content/docs/` are gitignored, and `docs/api.md` sits outside `docs/src`, so it is not on the site.
+
 ## Overview
 
 `Link Picker` is a folder-scoped, deterministically ranked note picker for Obsidian. It ships two faces deliberately:
