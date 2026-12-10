@@ -1,11 +1,17 @@
 import type { DataHandler } from '@mnaoumov/obsidian-lib/data-handler';
 import type { PluginEventSource } from '@mnaoumov/obsidian-lib/plugin/plugin-event-source';
 import type { MaybeReturn } from '@mnaoumov/typescript-lib/type';
+import type { GenericObject } from '@mnaoumov/typescript-lib/type-guards';
 
 import { PluginSettingsComponentBase } from '@mnaoumov/obsidian-lib/components/plugin-settings-component';
+import { pathsValidator } from '@mnaoumov/obsidian-lib/path-settings';
 
 import type { Picker } from './plugin-settings.ts';
 
+import {
+  convertLegacyPathEntry,
+  PATH_ENTRY_SYNTAX_VERSION
+} from './legacy-path-entries.ts';
 import { PluginSettings } from './plugin-settings.ts';
 
 interface PluginSettingsComponentConstructorParams {
@@ -21,9 +27,33 @@ export class PluginSettingsComponent extends PluginSettingsComponentBase<PluginS
     });
   }
 
+  /**
+   * Converts `excludedPathPatterns` saved as substrings, before the setting took the `PathSettings` syntax, so each
+   * entry keeps its meaning.
+   *
+   * @param record - The saved data, converted in place.
+   */
+  protected override async onLoadRecord(record: GenericObject): Promise<void> {
+    await super.onLoadRecord(record);
+    if (record['pathEntrySyntaxVersion'] !== undefined) {
+      return;
+    }
+    const excludedPathPatterns = record['excludedPathPatterns'];
+    if (isStringArray(excludedPathPatterns)) {
+      record['excludedPathPatterns'] = excludedPathPatterns.map((entry) => convertLegacyPathEntry(entry)).filter((entry) => entry !== null);
+    }
+    record['pathEntrySyntaxVersion'] = PATH_ENTRY_SYNTAX_VERSION;
+  }
+
   protected override registerValidators(): void {
+    this.registerValidator('excludedPathPatterns', (paths): MaybeReturn<string> => pathsValidator([...paths]));
+    this.registerValidator('pathEntrySyntaxVersion', (value): MaybeReturn<string> => value === PATH_ENTRY_SYNTAX_VERSION ? undefined : 'Saved path entries are in an unknown syntax.');
     this.registerValidator('pickers', (pickers): MaybeReturn<string> => validatePickers(pickers));
   }
+}
+
+function isStringArray(value: unknown): value is string[] {
+  return Array.isArray(value) && value.every((item) => typeof item === 'string');
 }
 
 /**

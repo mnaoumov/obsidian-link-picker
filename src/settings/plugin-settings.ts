@@ -1,6 +1,7 @@
 import { FolderNoteLocation } from '@mnaoumov/obsidian-lib/folder-note';
 
 import { SegmentMatchMode } from '../picker/item.ts';
+import { PATH_ENTRY_SYNTAX_VERSION } from './legacy-path-entries.ts';
 
 /**
  * A named, preconfigured picker.
@@ -96,8 +97,9 @@ export class PluginSettings {
   /**
    * Paths matching any of these are hidden from the picker.
    *
-   * Substring matches, not globs: the case this exists for is a vault-wide attachment folder convention
-   * (`/!!files`), and a substring says that in one line without a pattern language to learn.
+   * Each entry takes the `PathSettings` syntax of `@mnaoumov/obsidian-lib/path-settings`: a plain path (that path and
+   * everything inside it), a glob (`*.pdf`, `**` + `/attachments`) or a regular expression literal, all matched
+   * case-insensitively, as every other path setting of the author's plugins is.
    */
   public excludedPathPatterns: readonly string[] = [];
 
@@ -120,6 +122,12 @@ export class PluginSettings {
    * script registered it under. Empty means the built-in, which creates an empty note.
    */
   public noteCreatorName = '';
+
+  /**
+   * The syntax {@link excludedPathPatterns} is written in. Saved data without it predates `PathSettings` there, and is
+   * converted once at load.
+   */
+  public pathEntrySyntaxVersion = PATH_ENTRY_SYNTAX_VERSION;
 
   /**
    * The configured pickers. Each becomes a command.

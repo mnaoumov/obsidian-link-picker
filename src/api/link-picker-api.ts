@@ -18,7 +18,7 @@ type RegisterNoteCreator = LinkPickerApiDeclaration['registerNoteCreator'];
  * may reach `2.0.0` while still exposing this API unchanged, and this may reach `2.0.0` while the plugin
  * does not. Consumers pin a range against this one, not against the plugin.
  */
-export const LINK_PICKER_API_VERSION = '1.2.0';
+export const LINK_PICKER_API_VERSION = '1.3.0';
 
 /**
  * The contract {@link LINK_PICKER_API_VERSION} of the API satisfies.

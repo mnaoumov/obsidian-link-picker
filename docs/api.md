@@ -19,7 +19,7 @@ So the file itself is only this plugin's checks and the constant. Install both (
 
 ## Versioning
 
-The API is published through a cross-plugin API registry, keyed by the plugin id, version-negotiated, and revoked automatically when the plugin is disabled. The contract version is **`1.2.0`**, and it moves independently of the plugin's own version — pin a range against the contract, not against a release.
+The API is published through a cross-plugin API registry, keyed by the plugin id, version-negotiated, and revoked automatically when the plugin is disabled. The contract version is **`1.3.0`**, and it moves independently of the plugin's own version — pin a range against the contract, not against a release.
 
 ## Consuming it
 

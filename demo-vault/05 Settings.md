@@ -12,7 +12,9 @@ Every setting the plugin stores, named by the key it appears under in `data.json
 ## Scope
 
 - `excludedPathPatterns`
-  - paths containing any of these are hidden from the picker. Substrings, not patterns — the case this exists for is a vault-wide attachment folder, and a substring says that in one line without a pattern language to learn.
+  - paths matching any of these are hidden from the picker. Each entry is a plain path (`Attachments` hides that folder and everything inside it), a glob (`*.pdf`, or `**/attachments` for a folder of that name at any depth) or a regular expression between slashes (`/draft/`). Letter case is ignored. This is the same syntax every path setting of the author's other plugins takes. Entries saved by a version before 1.5.0 were substrings, and are converted once to the regular expression of the same substring, so `/!!files` becomes `/\/!!files/`.
+- `pathEntrySyntaxVersion`
+  - the syntax `excludedPathPatterns` is saved in. The plugin writes it, and you never edit it: saved data without it predates the current syntax and is converted once when the plugin loads.
 
 ## Matching
 
