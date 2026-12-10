@@ -210,7 +210,19 @@ describe('LinkPickerModal', () => {
     });
 
     it('should hide a path the settings exclude', () => {
-      const modal = openModal({ excludedPathPatterns: ['/Deep'] });
+      const modal = openModal({ excludedPathPatterns: ['Notes/Deep'] });
+
+      expect(relativePaths(modal.getSuggestions(''))).not.toContain('Notes/Deep');
+    });
+
+    it('should hide a folder a glob names at any depth', () => {
+      const modal = openModal({ excludedPathPatterns: ['deep/'] });
+
+      expect(relativePaths(modal.getSuggestions(''))).not.toContain('Notes/Deep');
+    });
+
+    it('should hide a path a regular expression matches', () => {
+      const modal = openModal({ excludedPathPatterns: ['/eep$/'] });
 
       expect(relativePaths(modal.getSuggestions(''))).not.toContain('Notes/Deep');
     });

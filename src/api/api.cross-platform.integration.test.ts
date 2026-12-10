@@ -114,6 +114,7 @@ interface SelectAnswer {
  * it can sit at module scope while every VALUE the closure needs still has to arrive through `input`.
  */
 interface SelectParamsLike {
+  readonly excludedPathPatterns?: readonly string[];
   readonly initialQuery?: string;
   readonly prefix?: string;
   readonly shouldApplyPrefixSuffixWhenNoLinkSelected?: boolean;
@@ -194,6 +195,76 @@ describe('The published API', () => {
       expect(link).toMatch(/^Person: /);
       expect(link).toContain('Ada-');
       expect(link).toMatch(/\[\[|]\(/);
+    } finally {
+      await contextId.dispose();
+    }
+  }, TEST_TIMEOUT_IN_MILLISECONDS);
+
+  it('hides the notes an excludedPathPatterns glob matches, letter case aside', async () => {
+    const stamp = `${Date.now().toString()}-${Math.floor(Math.random() * 1000).toString()}`;
+    const keptName = `Kept-${stamp}`;
+    const skippedName = `Skip-${stamp}`;
+
+    await pollInObsidian({
+      input: { keptName, skippedName },
+      poll({ app, keptName: kept, skippedName: skipped }): boolean {
+        return app.vault.getFileByPath(`${kept}.md`) !== null && app.vault.getFileByPath(`${skipped}.md`) !== null;
+      },
+      async start({ keptName: kept, lib: { createNote }, skippedName: skipped }): Promise<void> {
+        await createNote({ content: '# Kept\n', path: `${kept}.md` });
+        await createNote({ content: '# Skip\n', path: `${skipped}.md` });
+      },
+      timeoutInMilliseconds: WAIT_TIMEOUT_IN_MILLISECONDS,
+      timeoutMessage: 'the staged notes never appeared in the vault',
+      until: (isPresent: boolean): boolean => isPresent
+    });
+
+    await pollNoPickerOpen();
+    await pollApiPublished();
+
+    const contextId = new ContextId<ApiSuiteContext>();
+
+    try {
+      // `skip-*` is a glob with no `/`, so it matches a NAME at any depth, and its lower case proves the match ignores case.
+      await startSelect(contextId, { excludedPathPatterns: ['skip-*'], initialQuery: stamp });
+
+      await pollInObsidian({
+        input: { keptName, rowSelector: ROW_SELECTOR },
+        poll({ keptName: kept, rowSelector }): boolean {
+          return [...document.querySelectorAll(rowSelector)].some((el) => el.textContent.includes(kept));
+        },
+        timeoutInMilliseconds: WAIT_TIMEOUT_IN_MILLISECONDS,
+        timeoutMessage: 'the kept note was never offered',
+        until: (isOffered: boolean): boolean => isOffered
+      });
+
+      // The settle and the absence check stay in ONE closure: polling for an absence that is already true would accept before the row could appear.
+      const isSkippedOffered = await evalInObsidian({
+        async callback({ renderDelayInMilliseconds, rowSelector, skippedName: skipped }): Promise<boolean> {
+          await sleep(renderDelayInMilliseconds);
+          return [...document.querySelectorAll(rowSelector)].some((el) => el.textContent.includes(skipped));
+        },
+        input: { renderDelayInMilliseconds: RENDER_DELAY_IN_MILLISECONDS, rowSelector: ROW_SELECTOR, skippedName }
+      });
+
+      await evalInObsidian({
+        callback({ controlSelector, label }): void {
+          const buttonEl = [...document.querySelectorAll(controlSelector)]
+            .find((el) => el.querySelector('span')?.textContent === label);
+          if (!(buttonEl instanceof HTMLElement)) {
+            throw new TypeError(`No control labelled ${label}.`);
+          }
+
+          buttonEl.click();
+        },
+        input: { controlSelector: CONTROL_SELECTOR, label: 'No link' }
+      });
+
+      const link = await pollSelectAnswer(contextId);
+      await checkPickerClosed();
+
+      expect(isSkippedOffered).toBe(false);
+      expect(link).toBe('');
     } finally {
       await contextId.dispose();
     }

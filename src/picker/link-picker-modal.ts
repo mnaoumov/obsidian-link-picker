@@ -21,6 +21,7 @@ import {
 } from '@mnaoumov/obsidian-lib/modals/modal-command-builder';
 import { prompt } from '@mnaoumov/obsidian-lib/modals/prompt';
 import { SpellcheckMode } from '@mnaoumov/obsidian-lib/obsidian-settings';
+import { PathSettings } from '@mnaoumov/obsidian-lib/path-settings';
 import { addPluginCssClasses } from '@mnaoumov/obsidian-lib/plugin/plugin-context';
 import { invokeAsyncSafely } from '@mnaoumov/typescript-lib/async';
 import { ensureNonNullable } from '@mnaoumov/typescript-lib/type-guards';
@@ -69,6 +70,7 @@ export class LinkPickerModal extends SuggestModal<Item> {
   private readonly modalCommands: ModalCommands;
   private readonly notePreviewComponent: NotePreviewComponent;
   private readonly options: SelectParams;
+  private readonly pathSettings = new PathSettings();
   private readonly reject: (this: void, reason: unknown) => void;
   private readonly resolve: (this: void, value: string) => void;
   private readonly rowItems = new WeakMap<Element, Item>();
@@ -81,6 +83,7 @@ export class LinkPickerModal extends SuggestModal<Item> {
   public constructor(params: LinkPickerModalConstructorParams) {
     super(params.options.app);
     this.options = params.options;
+    this.pathSettings.excludePaths = [...this.options.excludedPathPatterns];
     this.resolve = params.resolve;
     this.reject = params.reject;
 
@@ -476,7 +479,7 @@ export class LinkPickerModal extends SuggestModal<Item> {
   }
 
   private isExcluded(file: TAbstractFile): boolean {
-    return this.options.excludedPathPatterns.some((pattern) => pattern !== '' && file.path.includes(pattern));
+    return this.pathSettings.isPathIgnored(file.path, isFolder(file));
   }
 
   private isFolderNote(file: TAbstractFile): boolean {

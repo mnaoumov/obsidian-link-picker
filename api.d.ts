@@ -90,7 +90,9 @@ export interface LinkPickerApiSelectParams {
   readonly createNote?: LinkPickerApiCreateNote;
 
   /**
-   * Paths matching any of these are hidden. Overrides the setting.
+   * Paths matching any of these are hidden. Overrides the setting, and takes its syntax: a plain path (that path and
+   * everything inside it), a glob (`*.pdf`, `**` + `/attachments`) or a regular expression literal (`/draft/`), all
+   * matched case-insensitively. Before contract 1.3.0 an entry was a case-sensitive substring.
    */
   readonly excludedPathPatterns?: readonly string[];
 

@@ -109,7 +109,7 @@ export class PluginSettingsTab extends PluginSettingsTabBase<PluginSettings> {
         visible: () => this.pluginSettingsComponent.settings.folderNoteLocation !== FolderNoteLocation.Auto
       }),
       this.settingEx({
-        desc: 'Paths containing any of these are hidden from the picker. Substrings, not patterns — e.g. `/attachments`.',
+        desc: 'Paths matching any of these are hidden from the picker: a path (Attachments, with everything inside it), a glob (*.pdf, **/attachments) or a regular expression (/draft/). Letter case is ignored.',
         name: 'Excluded paths',
         render: (setting) => {
           setting.addMultipleText((multipleText) => {

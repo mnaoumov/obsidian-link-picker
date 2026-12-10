@@ -16,6 +16,7 @@ import {
 
 import type { Picker } from './plugin-settings.ts';
 
+import { PATH_ENTRY_SYNTAX_VERSION } from './legacy-path-entries.ts';
 import { PluginSettingsComponent } from './plugin-settings-component.ts';
 import { createPicker } from './plugin-settings.ts';
 
@@ -103,12 +104,51 @@ describe('PluginSettingsComponent', () => {
     expect(component.settings.pickers).toEqual([]);
     expect(component.settingsState.inputValues.pickers).toHaveLength(2);
   });
+
+  describe('excludedPathPatterns', () => {
+    it('should convert substring entries saved before the PathSettings syntax, dropping empty ones', async () => {
+      const component = await createLoadedComponent({ excludedPathPatterns: ['/!!files', ''] });
+
+      expect(component.settings.excludedPathPatterns).toEqual([String.raw`/\/!!files/`]);
+      expect(component.settings.pathEntrySyntaxVersion).toBe(PATH_ENTRY_SYNTAX_VERSION);
+    });
+
+    it('should leave entries saved in the PathSettings syntax as they are', async () => {
+      const component = await createLoadedComponent({ excludedPathPatterns: ['Attachments'], pathEntrySyntaxVersion: PATH_ENTRY_SYNTAX_VERSION });
+
+      expect(component.settings.excludedPathPatterns).toEqual(['Attachments']);
+    });
+
+    it('should stamp the syntax version on saved data that holds no exclusions', async () => {
+      const component = await createLoadedComponent({});
+
+      expect(component.settings.pathEntrySyntaxVersion).toBe(PATH_ENTRY_SYNTAX_VERSION);
+    });
+
+    it('should reject an entry that is not a valid glob or regular expression', async () => {
+      const component = await createLoadedComponent();
+
+      expect(await component.setProperty('excludedPathPatterns', ['/(/'])).not.toBe('');
+    });
+
+    it('should accept a valid entry', async () => {
+      const component = await createLoadedComponent();
+
+      expect(await component.setProperty('excludedPathPatterns', ['*.pdf'])).toBe('');
+    });
+
+    it('should reject an unknown syntax version', async () => {
+      const component = await createLoadedComponent();
+
+      expect(await component.setProperty('pathEntrySyntaxVersion', 1)).toBe('Saved path entries are in an unknown syntax.');
+    });
+  });
 });
 
-async function createLoadedComponent(): Promise<PluginSettingsComponent> {
+async function createLoadedComponent(data: null | object = null): Promise<PluginSettingsComponent> {
   const component = new PluginSettingsComponent({
     dataHandler: strictProxy<DataHandler>({
-      loadData: vi.fn(() => Promise.resolve(null)),
+      loadData: vi.fn(() => Promise.resolve(data)),
       recoveryStore: null,
       saveData: vi.fn(() => noopAsync())
     }),
