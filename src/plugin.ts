@@ -58,6 +58,7 @@ export class Plugin extends PluginBase {
 
     this.addChild(
       new PluginSettingsTabComponent({
+        gitHubRepo: 'mnaoumov/obsidian-link-picker',
         plugin: this,
         pluginSettingsTab: new PluginSettingsTab({
           plugin: this,
