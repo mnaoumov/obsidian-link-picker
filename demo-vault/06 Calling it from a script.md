@@ -40,7 +40,7 @@ The picker opens rooted at `People`. Pick someone and a notice shows the exact s
 
 The button above passes a `createNote`, and that is the point of the whole interface. Type a name nothing matches, press **Create new**, and the script — not the plugin — decides what happens. This one refuses a name beginning with `!`; try `!Nobody` and watch it say so.
 
-Real vaults do much more there: split a person's name and file them under their initial, seed `firstName` and `lastName` into the frontmatter, apply a template. None of that is expressible in settings, which is why [04 Named pickers](<./04 Named pickers.md>) stops where it does — a named picker carries a folder and a label, and anything richer is code.
+Real vaults do much more there: split a person's name and file them under their initial, seed `firstName` and `lastName` into the properties, apply a template. None of that is expressible in settings, which is why [04 Named pickers](<./04 Named pickers.md>) stops where it does — a named picker carries a folder and a label, and anything richer is code.
 
 Without the hook the plugin creates an empty note and gets out of the way.
 

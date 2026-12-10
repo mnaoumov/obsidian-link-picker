@@ -41,7 +41,7 @@ Person: [[Ada Lovelace|Ada]]
 A trigger stays plain text whenever you did not mean it:
 
 - it counts only at the start of a line or after a space, so `ada@example.com` is left alone;
-- it never counts inside frontmatter, a fenced code block or an inline code span;
+- it never counts inside the properties block, a fenced code block or an inline code span;
 - typing a space after it, or pressing `Escape`, keeps what you typed exactly as typed;
 - dismissing the picker it opened leaves the text alone too.
 
@@ -78,7 +78,7 @@ A picker's command is identified by an id minted when the picker is created, not
 
 ## What settings cannot express
 
-Anything richer than those six fields is code, not configuration: validating a name, routing a new note to a folder derived from it, seeding frontmatter from a template. That is what the plugin's API is for, and a caller with such conventions supplies them there.
+Anything richer than those six fields is code, not configuration: validating a name, routing a new note to a folder derived from it, seeding properties from a template. That is what the plugin's API is for, and a caller with such conventions supplies them there.
 
 [06 Calling it from a script](<./06 Calling it from a script.md>) shows that API in use.
 

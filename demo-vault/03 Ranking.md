@@ -48,7 +48,7 @@ Within a tier, folders lead — a folder is a place to go rather than a leaf, so
 
 When two rows land in the same tier, the order is decided in turn by: the folder note of the folder you are in, then how recently each note was opened, then the updated date, then how deep the path is, then the path itself, then the alias.
 
-The updated date is read from a frontmatter property when the vault has one — see `updatedPropertyName` in [05 Settings](<./05 Settings.md>) — and falls back to the file's modification time, which every vault has. The **By date** control turns that ordering off.
+The updated date is read from a note property when the vault has one — see `updatedPropertyName` in [05 Settings](<./05 Settings.md>) — and falls back to the file's modification time, which every vault has. The **By date** control turns that ordering off.
 
 ## Where next
 

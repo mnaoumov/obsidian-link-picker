@@ -118,7 +118,7 @@ export class PluginSettingsTab extends PluginSettingsTabBase<PluginSettings> {
         }
       }),
       this.settingEx({
-        desc: 'Frontmatter property holding a note\'s last-updated timestamp, used when sorting by updated date. Leave empty to use the file\'s modification time.',
+        desc: 'Property (frontmatter key) holding a note\'s last-updated timestamp, used when sorting by updated date. Leave empty to use the file\'s modification time.',
         name: 'Updated property',
         render: (setting) => {
           setting.addText((text) => {
@@ -151,7 +151,7 @@ export class PluginSettingsTab extends PluginSettingsTabBase<PluginSettings> {
         }
       }),
       this.settingEx({
-        desc: 'Frontmatter property holding a note\'s display title, used as the alias of a note the picker creates. Leave empty to use the file name.',
+        desc: 'Property (frontmatter key) holding a note\'s display title, used as the alias of a note the picker creates. Leave empty to use the file name.',
         name: 'Title property',
         render: (setting) => {
           setting.addText((text) => {
@@ -253,7 +253,7 @@ export class PluginSettingsTab extends PluginSettingsTabBase<PluginSettings> {
           }
         }),
         this.settingEx({
-          desc: 'Typing this in a note offers the picker, such as `@` for people. Only at the start of a line or after a space, never in code or frontmatter. `Enter` opens the picker with what you typed after it, and the link replaces both; `Space` or `Escape` keeps the text as typed. Leave empty to open the picker only from its command.',
+          desc: 'Typing this in a note offers the picker, such as `@` for people. Only at the start of a line or after a space, never in code or properties. `Enter` opens the picker with what you typed after it, and the link replaces both; `Space` or `Escape` keeps the text as typed. Leave empty to open the picker only from its command.',
           name: 'Trigger',
           render: (setting) => {
             setting.addText((text) => {
