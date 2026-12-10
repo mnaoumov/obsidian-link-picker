@@ -19,7 +19,7 @@ Now run `Link Picker: Insert link...` from the Command Palette, type `Ada`, and 
 
 ## What comes back
 
-[Ada Lovelace](<./Materials/01 Picking a link/People/Ada Lovelace.md>) carries two aliases in its frontmatter, so the picker offers it three times: once under its file name, and once under each alias. They are different rows because they produce different links — picking the `Ada` row writes a link labelled `Ada`, not one labelled `Ada Lovelace.md`.
+[Ada Lovelace](<./Materials/01 Picking a link/People/Ada Lovelace.md>) carries two aliases in its properties, so the picker offers it three times: once under its file name, and once under each alias. They are different rows because they produce different links — picking the `Ada` row writes a link labelled `Ada`, not one labelled `Ada Lovelace.md`.
 
 [Grace Hopper](<./Materials/01 Picking a link/People/Grace Hopper.md>) has one alias and is therefore offered twice; [Alan Turing](<./Materials/01 Picking a link/People/Alan Turing.md>) has none and is offered once.
 
@@ -33,7 +33,7 @@ Person: [[Ada Lovelace|Ada]]
 
 Type a name nothing matches, then press **Create new** in the strip along the bottom — or `Shift + Enter`, the hotkey the control names beside its label. The note is created in the folder the picker is currently rooted at, and linked in the same gesture.
 
-The note is created **empty**. Templates, frontmatter and naming conventions are vault policy, not this plugin's — a caller that has such conventions supplies them through the API rather than settling for a blank note.
+The note is created **empty**. Templates, properties and naming conventions are vault policy, not this plugin's — a caller that has such conventions supplies them through the API rather than settling for a blank note.
 
 ## Declining a link
 

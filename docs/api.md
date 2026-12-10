@@ -53,7 +53,7 @@ If it does not — and is not going to — you still need no dependency on anyth
 `select` resolves with the link text and **rejects** when the picker is dismissed — dismissing is the caller's cue that the user backed out, which is different from the empty string that `No link` returns. Every option is optional and anything omitted falls back to the plugin's settings; three are worth knowing before you design around the API:
 
 - **`createNote`**
-  - called when the user picks `Create new`, and given the folder the picker is currently rooted at plus what they typed. This is the hook the whole API exists for: validating a name, deriving a subfolder from it, seeding frontmatter and applying a template are vault conventions, and none of them are expressible in settings. Without it the plugin creates an empty note.
+  - called when the user picks `Create new`, and given the folder the picker is currently rooted at plus what they typed. This is the hook the whole API exists for: validating a name, deriving a subfolder from it, seeding properties and applying a template are vault conventions, and none of them are expressible in settings. Without it the plugin creates an empty note.
 - **`prefix`** and **`suffix`**
   - wrap the link — a prefix of `"Person: "` produces `Person: [[Ada]]` — and **`shouldApplyPrefixSuffixWhenNoLinkSelected`** decides whether they are still emitted when the user presses `No link`. Off by default, so declining returns `''` rather than a `"Person: "` with nothing after it.
 - **`sourcePathOrFile`**
