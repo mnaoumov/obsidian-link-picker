@@ -1,5 +1,22 @@
 # CHANGELOG
 
+## 1.5.0
+
+This release has 2 new features and 5 documentation changes. 12 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
+
+### New
+
+- **picker:** match excluded paths with path, glob or regular expression entries
+- **settings:** link the update notice straight to the repository changelog
+
+### Documentation
+
+- **readme:** keep the folder navigation tour entry to three sentences
+- **readme:** move to the four-audience shape with the docs site as the documentation
+- build the documentation site from the demo vault
+- **readme:** show the insert-link demo film as the hero
+- **readme:** add the missing comma to the Debugging section
+
 ## 1.4.0
 
 This release has 2 new features, 1 fix and 6 documentation changes. 6 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.

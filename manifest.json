@@ -6,6 +6,6 @@
   "id": "link-picker",
   "isDesktopOnly": false,
   "name": "Link Picker",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "minAppVersion": "1.15.1"
 }
