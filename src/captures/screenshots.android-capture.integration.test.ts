@@ -43,9 +43,9 @@
  * different offset between emulator boots. The keyboard is raised while the field is EMPTY (the harness's
  * `shouldEmptyFieldForTouch`, on by default), because the touch that raises it draws Chromium's selection
  * handle when it lands inside text — which is how shot 2 shipped a teal handle twice. And the caret is not
- * painted at all (the harness's `hideCaret`), because it blinks and no settle can outwait a blink. All three
- * are the harness's now; the caret is the one this file still has to ASK for, since a device capture reads
- * the framebuffer and so cannot hide it the way `captureObsidianScreenshot` does by default.
+ * painted at all, because it blinks and no settle can outwait a blink: `captureDeviceScreenshot` hides
+ * the focused field's caret and freezes transitions and animations for the capture by itself. All three
+ * are the harness's now.
  *
  * **So a re-capture that changes a PNG is a real change, and worth reading as one.** Prove it the way it
  * was proved here: capture twice and compare the two frames byte for byte.
@@ -73,7 +73,6 @@ import process from 'node:process';
 import {
   captureDeviceScreenshot,
   evalInObsidian,
-  hideCaret,
   labelScreenshot,
   paintOutStatusBar,
   pollInObsidian,
@@ -485,25 +484,15 @@ async function shoot(index: number, caption: string): Promise<void> {
   });
   await expectControlStripClearOfKeyboard(snapshot);
 
-  // The caret blinks, and no settle can outwait a blink, so it is not painted at all.
-  // A device capture reads the framebuffer, so the harness cannot hide it for us the way `captureObsidianScreenshot` does.
-  // `hideCaret` acts on the FOCUSED element, which is the picker's field here: the keyboard just came up for it.
-  const caret = await hideCaret({ vaultPath: vaultPath() });
-  expect(caret.isHidden).toBe(true);
+  // The write-back tells the page its query is there again, but says nothing about the rows the suggester
+  // Re-renders off it. The frame is the painted result, so it waits for the paint rather than for a state.
+  await settle();
 
-  let bytes: Uint8Array;
-  try {
-    // The write-back tells the page its query is there again, but says nothing about the rows the suggester
-    // Re-renders off it. The frame is the painted result, so it waits for the paint rather than for a state.
-    await settle();
-
-    // The DEVICE's framebuffer, not the harness's screenshot. `captureObsidianScreenshot` goes through
-    // appium in the WebView context, so it photographs the web page: no status bar, and — the reason this
-    // suite cannot use it — no keyboard, because the IME is a system window and not part of the page.
-    bytes = await captureDeviceScreenshot({ deviceId });
-  } finally {
-    await caret.restore();
-  }
+  // The DEVICE's framebuffer, not the harness's screenshot. `captureObsidianScreenshot` goes through
+  // appium in the WebView context, so it photographs the web page: no status bar, and — the reason this
+  // suite cannot use it — no keyboard, because the IME is a system window and not part of the page.
+  // The capture hides the caret of the FOCUSED element, which is the picker's field here: the keyboard just came up for it.
+  const bytes = await captureDeviceScreenshot({ deviceId });
 
   const labeled = await labelScreenshot(
     await paintOutStatusBar(bytes, { heightInPixels: STATUS_BAR_HEIGHT_IN_PIXELS }),
