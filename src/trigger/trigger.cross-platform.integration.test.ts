@@ -58,7 +58,7 @@ interface StoredPicker {
   readonly id: string;
 }
 
-const stamp = `${Date.now().toString()}-${Math.floor(Math.random() * 1000).toString()}`;
+const stamp = `${String(Date.now())}-${String(Math.floor(Math.random() * 1000))}`;
 const pickerName = `Trigger picker ${stamp}`;
 const targetName = `Qz${stamp.replace('-', '')}`;
 

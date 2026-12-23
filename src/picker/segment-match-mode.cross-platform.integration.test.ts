@@ -67,7 +67,7 @@ interface SettingsComponentLike {
 
 describe('The segment matching setting', () => {
   it('finds a broken-up query only under fuzzy matching', async () => {
-    const stamp = `${Date.now().toString()}-${Math.floor(Math.random() * 1000).toString()}`;
+    const stamp = `${String(Date.now())}-${String(Math.floor(Math.random() * 1000))}`;
     const noteName = `Bravo${stamp}`;
     // `Brv…` is inside `Bravo…` in order but not contiguously, which is exactly the case the two modes disagree about.
     // The stamp rides along so the query cannot match a note some other suite left behind.

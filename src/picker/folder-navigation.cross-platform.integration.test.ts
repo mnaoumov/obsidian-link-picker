@@ -47,7 +47,7 @@ const TEST_TIMEOUT_IN_MILLISECONDS = 300_000;
 
 describe('Choosing a folder in the picker', () => {
   it('descends into it, and `..` comes back out', async () => {
-    const stamp = `${Date.now().toString()}-${Math.floor(Math.random() * 1000).toString()}`;
+    const stamp = `${String(Date.now())}-${String(Math.floor(Math.random() * 1000))}`;
     const folderName = `Nav-${stamp}`;
     const innerName = `Inner-${stamp}`;
     const sourcePath = `Source-${stamp}.md`;

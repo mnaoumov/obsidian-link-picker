@@ -50,7 +50,7 @@ const TEST_TIMEOUT_IN_MILLISECONDS = 300_000;
 
 describe('The `Folders only` control', () => {
   it('leaves only the folders, and the way out', async () => {
-    const stamp = `${Date.now().toString()}-${Math.floor(Math.random() * 1000).toString()}`;
+    const stamp = `${String(Date.now())}-${String(Math.floor(Math.random() * 1000))}`;
     const folderName = `OnlyFolders-${stamp}`;
     const sourcePath = `Source-${stamp}.md`;
 

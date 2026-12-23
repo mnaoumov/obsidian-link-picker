@@ -49,7 +49,7 @@ const TEST_TIMEOUT_IN_MILLISECONDS = 300_000;
 
 describe('The `All files` control', () => {
   it('offers files that are not notes, which are otherwise hidden', async () => {
-    const stamp = `${Date.now().toString()}-${Math.floor(Math.random() * 1000).toString()}`;
+    const stamp = `${String(Date.now())}-${String(Math.floor(Math.random() * 1000))}`;
     const folderName = `AllFiles-${stamp}`;
     const sourcePath = `Source-${stamp}.md`;
 

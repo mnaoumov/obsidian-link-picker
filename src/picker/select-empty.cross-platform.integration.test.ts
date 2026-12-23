@@ -51,7 +51,7 @@ const TEST_TIMEOUT_IN_MILLISECONDS = 300_000;
 
 describe('The `No link` control', () => {
   it('closes it and writes nothing, rather than navigating to the vault root', async () => {
-    const stamp = `${Date.now().toString()}-${Math.floor(Math.random() * 1000).toString()}`;
+    const stamp = `${String(Date.now())}-${String(Math.floor(Math.random() * 1000))}`;
     const sourcePath = `Source-${stamp}.md`;
 
     await pollInObsidian({

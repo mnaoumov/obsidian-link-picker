@@ -47,7 +47,7 @@ const TEST_TIMEOUT_IN_MILLISECONDS = 300_000;
 
 describe('The `Insert link...` command', () => {
   it('writes a link to the picked note at the cursor', async () => {
-    const stamp = `${Date.now().toString()}-${Math.floor(Math.random() * 1000).toString()}`;
+    const stamp = `${String(Date.now())}-${String(Math.floor(Math.random() * 1000))}`;
 
     // At the vault root, because that is where the picker opens: it lists one folder's contents.
     // A note buried in a subfolder would not be among them until the folder was navigated into.

@@ -49,7 +49,7 @@ const TEST_TIMEOUT_IN_MILLISECONDS = 300_000;
 
 describe('The `Subfolders` control', () => {
   it('reaches into subfolders, which are otherwise left alone', async () => {
-    const stamp = `${Date.now().toString()}-${Math.floor(Math.random() * 1000).toString()}`;
+    const stamp = `${String(Date.now())}-${String(Math.floor(Math.random() * 1000))}`;
     const folderName = `Subfolders-${stamp}`;
     const deepName = `Deep-${stamp}`;
     const sourcePath = `Source-${stamp}.md`;

@@ -66,7 +66,7 @@ interface SpellcheckSuiteContext {
 
 describe('spell checking the picker box', () => {
   it('follows the vault setting while a note can be named, and stops while it cannot', async () => {
-    const stamp = `${Date.now().toString()}-${Math.floor(Math.random() * 1000).toString()}`;
+    const stamp = `${String(Date.now())}-${String(Math.floor(Math.random() * 1000))}`;
     const sourcePath = `Source-${stamp}.md`;
 
     await pollInObsidian({
