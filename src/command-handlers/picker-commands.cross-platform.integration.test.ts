@@ -46,7 +46,7 @@ interface SettingsComponentLike {
 
 describe('A configured picker', () => {
   it('gets its own command, and loses it when the picker is removed', async () => {
-    const stamp = `${Date.now().toString()}-${Math.floor(Math.random() * 1000).toString()}`;
+    const stamp = `${String(Date.now())}-${String(Math.floor(Math.random() * 1000))}`;
     const folderName = `Picked-${stamp}`;
     const pickerName = `Insert person ${stamp}`;
     const pickerId = `picker-${stamp}`;

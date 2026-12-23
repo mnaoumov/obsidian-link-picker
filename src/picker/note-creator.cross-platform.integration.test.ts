@@ -97,7 +97,7 @@ interface StateEntryLike {
 
 describe('A note creator registered through the API', () => {
   it('creates the note `Insert link...` asks for when the setting names it', async () => {
-    const stamp = `${Date.now().toString()}-${Math.floor(Math.random() * 1000).toString()}`;
+    const stamp = `${String(Date.now())}-${String(Math.floor(Math.random() * 1000))}`;
     const newName = `Wanted-${stamp}`;
     const noteCreatorName = `creator-${stamp}`;
     const sourcePath = `Source-${stamp}.md`;

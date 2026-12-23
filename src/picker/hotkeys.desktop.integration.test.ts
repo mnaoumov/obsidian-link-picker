@@ -51,7 +51,7 @@ const TEST_TIMEOUT_IN_MILLISECONDS = 300_000;
 
 describe('A picker hotkey', () => {
   it('runs its handler and consumes the key, rather than also typing the digit', async () => {
-    const stamp = `${Date.now().toString()}-${Math.floor(Math.random() * 1000).toString()}`;
+    const stamp = `${String(Date.now())}-${String(Math.floor(Math.random() * 1000))}`;
     const folderName = `Hotkeys-${stamp}`;
     const sourcePath = `Source-${stamp}.md`;
 

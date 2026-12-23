@@ -131,7 +131,7 @@ interface StateEntryLike {
 
 describe('The published API', () => {
   it('opens the picker for a consumer holding nothing but the registry record, and resolves with the link text', async () => {
-    const stamp = `${Date.now().toString()}-${Math.floor(Math.random() * 1000).toString()}`;
+    const stamp = `${String(Date.now())}-${String(Math.floor(Math.random() * 1000))}`;
 
     // At the vault root, because that is where the picker opens with no folder given.
     const targetName = `Ada-${stamp}`;
@@ -201,7 +201,7 @@ describe('The published API', () => {
   }, TEST_TIMEOUT_IN_MILLISECONDS);
 
   it('hides the notes an excludedPathPatterns glob matches, letter case aside', async () => {
-    const stamp = `${Date.now().toString()}-${Math.floor(Math.random() * 1000).toString()}`;
+    const stamp = `${String(Date.now())}-${String(Math.floor(Math.random() * 1000))}`;
     const keptName = `Kept-${stamp}`;
     const skippedName = `Skip-${stamp}`;
 

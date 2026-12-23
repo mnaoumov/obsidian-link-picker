@@ -39,7 +39,7 @@ interface SettingsComponentLike {
 
 describe('The `Use selection as display text` setting', () => {
   it('keeps the selected text as the display text of the inserted link', async () => {
-    const stamp = `${Date.now().toString()}-${Math.floor(Math.random() * 1000).toString()}`;
+    const stamp = `${String(Date.now())}-${String(Math.floor(Math.random() * 1000))}`;
     const targetName = `Ada-${stamp}`;
     const sourcePath = `Source-${stamp}.md`;
     const displayText = `Countess-${stamp}`;

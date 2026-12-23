@@ -64,6 +64,7 @@
     },
     "glob": "^15.0.3",
     "katex": "^0.19.1",
+    "parse5": "^8.1.1",
     "typescript": "6.0.3"
   },
   "dependencies": {
@@ -73,8 +74,8 @@
   "devDependencies": {
     "@astrojs/markdown-satteri": "^0.5.0",
     "@astrojs/starlight": "^0.43.2",
-    "@mnaoumov/obsidian-dev-toolkit": "^15.4.0",
-    "@mnaoumov/typescript-dev-toolkit": "^14.1.2",
+    "@mnaoumov/obsidian-dev-toolkit": "^15.5.0",
+    "@mnaoumov/typescript-dev-toolkit": "^15.7.0",
     "@mnaoumov/typescript-test-toolkit": "^1.2.0",
     "@obsidian-typings/obsidian-public-latest": "^6.66.0",
     "@resvg/resvg-js": "^2.6.2",
