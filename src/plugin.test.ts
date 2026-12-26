@@ -24,6 +24,11 @@ interface ComponentModuleActual {
   readonly Component: new () => object;
 }
 
+// `getGitHubRepo` is protected on the base too, so a test reads it the same way.
+interface GitHubRepoHost {
+  readonly getGitHubRepo: () => string;
+}
+
 // `getPluginApis` is protected on the base — the declaration is for the library, not for callers — so a test
 // reads it through a probe rather than widening the plugin's own surface.
 interface PluginApisProbe {
@@ -172,7 +177,11 @@ describe('Plugin', () => {
     plugin.unload();
   });
 
-  it('should register the generic insert command, the report-bug command and the demo-vault command itself', async () => {
+  it('should name its GitHub repository, so the base registers the community commands', () => {
+    expect(castTo<GitHubRepoHost>(Plugin.prototype).getGitHubRepo()).toBe('mnaoumov/obsidian-link-picker');
+  });
+
+  it('should register the generic insert command and the demo-vault command itself', async () => {
     const registerCommandHandlers = vi.spyOn(CommandHandlerComponent.prototype, 'registerCommandHandlers');
     const plugin = new Plugin(createConfiguredApp(), PLUGIN_MANIFEST);
 
@@ -180,7 +189,7 @@ describe('Plugin', () => {
 
     // The base class registers its own commands first, so the plugin's own batch is the last one.
     const factory = registerCommandHandlers.mock.calls.at(-1)?.[0];
-    expect(factory?.().map((handler) => handler.buildCommand().id)).toEqual(['insert-link', 'report-bug', 'open-demo-vault']);
+    expect(factory?.().map((handler) => handler.buildCommand().id)).toEqual(['insert-link', 'open-demo-vault']);
     plugin.unload();
   });
 });
