@@ -1,6 +1,5 @@
 import type { PluginApiDeclaration } from '@mnaoumov/obsidian-lib/plugin/plugin-api';
 
-import { OpenBugReportCommandHandler } from '@mnaoumov/obsidian-lib/command-handlers/open-bug-report-command-handler';
 import { OpenDemoVaultCommandHandler } from '@mnaoumov/obsidian-lib/command-handlers/open-demo-vault-command-handler';
 import { PluginSettingsTabComponent } from '@mnaoumov/obsidian-lib/components/plugin-settings-tab-component';
 import { PluginDataHandler } from '@mnaoumov/obsidian-lib/data-handler';
@@ -21,6 +20,10 @@ import { PickerTriggerEditorSuggest } from './trigger/picker-trigger-editor-sugg
 
 export class Plugin extends PluginBase {
   private linkPickerApi: LinkPickerApi | null = null;
+
+  protected override getGitHubRepo(): string {
+    return 'mnaoumov/obsidian-link-picker';
+  }
 
   /**
    * Declares the API for the base to publish, once {@link onloadImpl} has built it.
@@ -58,6 +61,7 @@ export class Plugin extends PluginBase {
 
     this.addChild(
       new PluginSettingsTabComponent({
+        commandHandlerComponent: this.commandHandlerComponent,
         gitHubRepo: 'mnaoumov/obsidian-link-picker',
         plugin: this,
         pluginSettingsTab: new PluginSettingsTab({
@@ -85,11 +89,6 @@ export class Plugin extends PluginBase {
         linkPickerComponent,
         picker: null,
         pluginSettingsComponent
-      }),
-      new OpenBugReportCommandHandler({
-        app: this.app,
-        gitHubRepo: 'mnaoumov/obsidian-link-picker',
-        pluginId: this.manifest.id
       }),
       new OpenDemoVaultCommandHandler({
         app: this.app,
