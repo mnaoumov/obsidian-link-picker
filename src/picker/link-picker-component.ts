@@ -1,3 +1,4 @@
+import type { PluginNoticeComponent } from '@mnaoumov/obsidian-lib/components/plugin-notice-component';
 import type { PluginSettingsComponentBase } from '@mnaoumov/obsidian-lib/components/plugin-settings-component';
 import type { FolderNoteConfig } from '@mnaoumov/obsidian-lib/folder-note';
 import type { DisposableEx } from '@mnaoumov/typescript-lib/disposable';
@@ -14,10 +15,7 @@ import {
 } from '@mnaoumov/obsidian-lib/folder-note';
 import { CallbackDisposable } from '@mnaoumov/typescript-lib/disposable';
 import { join } from '@mnaoumov/typescript-lib/path';
-import {
-  Notice,
-  TFile
-} from 'obsidian';
+import { TFile } from 'obsidian';
 
 import type { LinkPickerApiCreateNote } from '../../api.d.ts';
 import type { PluginSettings } from '../settings/plugin-settings.ts';
@@ -54,6 +52,7 @@ export interface LinkPickerComponentSelectParams extends SelectOptions {
 
 interface LinkPickerComponentConstructorParams {
   readonly app: App;
+  readonly pluginNoticeComponent: PluginNoticeComponent;
   readonly pluginSettingsComponent: PluginSettingsComponentBase<PluginSettings>;
 }
 
@@ -106,11 +105,13 @@ const SEGMENT_MATCH_MODES: Record<`${SegmentMatchMode}`, SegmentMatchMode> = {
 export class LinkPickerComponent extends ComponentEx {
   private readonly app: App;
   private readonly noteCreators = new Map<string, NoteCreatorEntry>();
+  private readonly pluginNoticeComponent: PluginNoticeComponent;
   private readonly pluginSettingsComponent: PluginSettingsComponentBase<PluginSettings>;
 
   public constructor(params: LinkPickerComponentConstructorParams) {
     super();
     this.app = params.app;
+    this.pluginNoticeComponent = params.pluginNoticeComponent;
     this.pluginSettingsComponent = params.pluginSettingsComponent;
   }
 
@@ -194,7 +195,7 @@ export class LinkPickerComponent extends ComponentEx {
       // Refused rather than handed to the built-in: an empty note under the raw name is exactly what the named note creator exists to prevent, and a startup script that has not registered yet would otherwise produce one silently.
       if (!entry) {
         const message = `The note creator "${noteCreatorName}" is not registered. A script registers it through the Link Picker API.`;
-        new Notice(message);
+        this.pluginNoticeComponent.showNotice(message);
         throw new Error(message);
       }
 

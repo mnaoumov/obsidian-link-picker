@@ -74,6 +74,7 @@ export class Plugin extends PluginBase {
     const linkPickerComponent = this.addChild(
       new LinkPickerComponent({
         app: this.app,
+        pluginNoticeComponent: this.pluginNoticeComponent,
         pluginSettingsComponent
       })
     );
