@@ -41,7 +41,7 @@ A command-only plugin would serve none of those consumers, which is why the API 
 
 The workspace convention is that all plugins share the same architecture; intentional deviations are documented here.
 
-- **No `pluginNoticeComponent` use in the picker path.** Dismissing the picker rejects, and that is the user declining rather than a failure, so it produces no notice — see `insert-link-editor-command-handler.ts`.
+- **Dismissing the picker shows no notice.** Dismissing the picker rejects, and that is the user declining rather than a failure, so it produces no notice — see `insert-link-editor-command-handler.ts`.
 - **The settings tab binds one array for six rows.** `bind` is keyed on a TOP-LEVEL settings property and a picker's fields are two levels down, so every picker row binds `pickers` itself and converts in both directions through `bindPickerProperty`. Bypassing `bind` would also bypass validation, the transformers and the debounced save.
 
 ## Things that are easy to get wrong

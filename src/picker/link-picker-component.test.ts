@@ -1,3 +1,4 @@
+import type { PluginNoticeComponent } from '@mnaoumov/obsidian-lib/components/plugin-notice-component';
 import type { PluginSettingsComponentBase } from '@mnaoumov/obsidian-lib/components/plugin-settings-component';
 import type { FolderNoteConfig } from '@mnaoumov/obsidian-lib/folder-note';
 import type {
@@ -53,6 +54,7 @@ let create: ReturnType<typeof vi.fn>;
 let createFolder: ReturnType<typeof vi.fn>;
 let exists: ReturnType<typeof vi.fn>;
 let settings: PluginSettings;
+const showNotice = vi.fn();
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -315,6 +317,7 @@ describe('LinkPickerComponent', () => {
       await createComponent().select({ noteCreatorName: 'person' });
 
       await expect(lastParams().createNote('', 'Ada')).rejects.toThrow('The note creator "person" is not registered.');
+      expect(showNotice).toHaveBeenCalledExactlyOnceWith(expect.stringContaining('The note creator "person" is not registered.'));
       expect(create).not.toHaveBeenCalled();
     });
 
@@ -363,6 +366,7 @@ function createApp(): App {
 function createComponent(): LinkPickerComponent {
   return new LinkPickerComponent({
     app: createApp(),
+    pluginNoticeComponent: strictProxy<PluginNoticeComponent>({ showNotice }),
     pluginSettingsComponent: strictProxy<PluginSettingsComponentBase<PluginSettings>>({
       get settings() {
         return settings;
