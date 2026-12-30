@@ -1064,7 +1064,7 @@ function controlButton(modal: TestableModal, label: string): HTMLButtonElement {
 }
 
 function controlElements(modal: TestableModal): HTMLButtonElement[] {
-  return [...modal.modalEl.querySelectorAll('.modal-command')].filter((el) => el.instanceOf(HTMLButtonElement));
+  return [...modal.modalEl.querySelectorAll<HTMLButtonElement>('button.modal-command')];
 }
 
 function controlHotkeys(modal: TestableModal): string[] {
@@ -1196,9 +1196,9 @@ function previewedPath(modal: TestableModal): string {
 }
 
 function previewElement(modal: TestableModal): HTMLElement {
-  const el = modal.modalEl.querySelector('.link-picker-preview');
+  const el = modal.modalEl.querySelector<HTMLElement>('.link-picker-preview');
 
-  if (!el?.instanceOf(HTMLElement)) {
+  if (!el) {
     throw new Error('No preview pane.');
   }
 

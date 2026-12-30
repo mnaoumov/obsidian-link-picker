@@ -489,7 +489,7 @@ async function startSelect(contextId: ContextId<ApiSuiteContext>, params: Select
       context.isSettled = false;
       context.link = null;
       context.pending = record.api.select(selectParams)
-        .then((link: string) => {
+        .then((link) => {
           context.link = link;
           context.isSettled = true;
         })

@@ -91,14 +91,14 @@ describe('The `By date` control', () => {
 
     await filterTo(folderName);
     await chooseFirstRow();
-    await pollRows('the folder never opened', (rows: string[]): boolean => rows.some((text) => text.includes('Alpha-')));
+    await pollRows('the folder never opened', (rows): boolean => rows.some((text) => text.includes('Alpha-')));
     const rowsBeforeToggle = await readRows();
 
     await clickControl('By date');
 
     // `until` runs in Node, so it compares against the reading this test already holds.
     // That array is therefore never shipped back across the boundary on every poll.
-    await pollRows('the ordering never changed', (rows: string[]): boolean => rows.join('\n') !== rowsBeforeToggle.join('\n'));
+    await pollRows('the ordering never changed', (rows): boolean => rows.join('\n') !== rowsBeforeToggle.join('\n'));
     const rowsAfterToggle = await readRows();
 
     await chooseRow('Alpha-');
@@ -195,7 +195,7 @@ async function filterTo(query: string): Promise<void> {
     input: { inputSelector: INPUT_SELECTOR, query }
   });
 
-  await pollRows('the picker never offered a row', (rows: string[]): boolean => rows.length > 0);
+  await pollRows('the picker never offered a row', (rows): boolean => rows.length > 0);
 }
 
 /**

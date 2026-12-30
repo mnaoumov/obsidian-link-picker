@@ -238,7 +238,7 @@ async function pressEnter(): Promise<void> {
  */
 async function pressEnterAndWaitForRow(expectedRow: string): Promise<void> {
   await pressEnter();
-  await pollRows(`the picker never showed ${expectedRow}`, (rows: string[]): boolean => rows.some((row) => row.includes(expectedRow)));
+  await pollRows(`the picker never showed ${expectedRow}`, (rows): boolean => rows.some((row) => row.includes(expectedRow)));
   await settle();
 }
 

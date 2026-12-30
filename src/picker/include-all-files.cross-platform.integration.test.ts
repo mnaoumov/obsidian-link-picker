@@ -83,11 +83,11 @@ describe('The `All files` control', () => {
 
     await filterTo(folderName);
     await chooseFirstRow();
-    await pollRows('the folder never opened', (rows: string[]): boolean => rows.some((text) => text.includes('Note-')));
+    await pollRows('the folder never opened', (rows): boolean => rows.some((text) => text.includes('Note-')));
     const rowsBeforeToggle = await readRows();
 
     await clickControl('All files');
-    await pollRows('the plain file was never offered', (rows: string[]): boolean => rows.some((text) => text.includes('Data-')));
+    await pollRows('the plain file was never offered', (rows): boolean => rows.some((text) => text.includes('Data-')));
     const rowsAfterToggle = await readRows();
 
     await chooseRow('Note-');
@@ -184,7 +184,7 @@ async function filterTo(query: string): Promise<void> {
     input: { inputSelector: INPUT_SELECTOR, query }
   });
 
-  await pollRows('the picker never offered a row', (rows: string[]): boolean => rows.length > 0);
+  await pollRows('the picker never offered a row', (rows): boolean => rows.length > 0);
 }
 
 /**

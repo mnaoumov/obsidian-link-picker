@@ -124,7 +124,7 @@ export function askApiForALink(app: App): void {
     placeholder: 'Who?',
     prefix: 'Person: '
   })
-    .then((link: string) => {
+    .then((link) => {
       new Notice(`The API returned:\n${link || '(the empty string — you chose "No link")'}`);
     })
     .catch(() => {

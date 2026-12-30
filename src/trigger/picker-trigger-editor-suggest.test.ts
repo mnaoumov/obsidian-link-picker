@@ -249,7 +249,7 @@ function createContext(
 }
 
 function createEditor(lines: string[]): TestEditor {
-  const editor: TestEditor = strictProxy<TestEditor>({
+  const editor = strictProxy<TestEditor>({
     getCursor: vi.fn(() => ({ ch: 0, line: 0 })),
     getLine: (line: number): string => lines[line] ?? '',
     getRange: (from: EditorPosition, to: EditorPosition): string => (lines[from.line] ?? '').slice(from.ch, to.ch),

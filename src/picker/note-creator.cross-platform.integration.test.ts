@@ -120,7 +120,7 @@ describe('A note creator registered through the API', () => {
 
           context.registration = record.api.registerNoteCreator(
             name,
-            async (folderPath: string, newNoteTitle: string): Promise<TFile> => await app.vault.create(`${folderPath ? `${folderPath}/` : ''}${newNoteTitle} made.md`, 'made by the note creator\n')
+            async (folderPath, newNoteTitle): Promise<TFile> => await app.vault.create(`${folderPath ? `${folderPath}/` : ''}${newNoteTitle} made.md`, 'made by the note creator\n')
           );
 
           const plugin: unknown = app.plugins.plugins[pluginId];

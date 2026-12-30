@@ -73,16 +73,16 @@ describe('The `Preview` control', () => {
 
     await filterTo(folderName);
     await chooseFirstRow();
-    await pollRows('the folder never opened', (rows: string[]): boolean => rows.some((text) => text.includes('Alpha-')));
+    await pollRows('the folder never opened', (rows): boolean => rows.some((text) => text.includes('Alpha-')));
 
     const hiddenBeforeToggle = await readPreview();
 
     await clickControl('Preview');
     await filterTo('Alpha-');
-    const alphaPreview = await pollPreview('the pane never showed Alpha', (preview: PreviewReading): boolean => preview.text.includes(alphaBody));
+    const alphaPreview = await pollPreview('the pane never showed Alpha', (preview): boolean => preview.text.includes(alphaBody));
 
     await filterTo('Beta-');
-    const betaPreview = await pollPreview('the pane never followed the highlight to Beta', (preview: PreviewReading): boolean => preview.text.includes(betaBody));
+    const betaPreview = await pollPreview('the pane never followed the highlight to Beta', (preview): boolean => preview.text.includes(betaBody));
 
     await chooseFirstRow();
     await pollPickerClosed('the picker never closed on the pick');
@@ -164,7 +164,7 @@ async function filterTo(query: string): Promise<void> {
     input: { inputSelector: INPUT_SELECTOR, query }
   });
 
-  await pollRows('the picker never offered a row', (rows: string[]): boolean => rows.length > 0);
+  await pollRows('the picker never offered a row', (rows): boolean => rows.length > 0);
 }
 
 /**

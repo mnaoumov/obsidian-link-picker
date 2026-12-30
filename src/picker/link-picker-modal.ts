@@ -227,7 +227,7 @@ export class LinkPickerModal extends SuggestModal<Item> {
       : (isFile(file)
         ? this.app.metadataCache.getFileCache(asFile(file))
         : null);
-    const frontmatter: FrontMatterCache | undefined = cache?.frontmatter ?? undefined;
+    const frontmatter = cache?.frontmatter;
     const updated = this.readUpdated(file, frontmatter);
     const relativePath = this.folderPath ? file.path.slice(this.folderPath.length + 1) : file.path;
 
@@ -510,7 +510,7 @@ export class LinkPickerModal extends SuggestModal<Item> {
     }
 
     const frontmatter = await getFrontmatterSafe(this.app, file);
-    const title: unknown = frontmatter[this.options.titlePropertyName];
+    const title = frontmatter[this.options.titlePropertyName];
     return typeof title === 'string' ? title : file.basename;
   }
 

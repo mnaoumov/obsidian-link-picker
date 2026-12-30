@@ -79,7 +79,7 @@ describe('Choosing a folder in the picker', () => {
     await chooseFirstRow();
 
     // Choosing a folder reopens the picker rooted inside it rather than resolving a link.
-    await pollRows('the folder\'s own contents are never listed', (rows: string[]): boolean => rows.some((text) => text.includes(innerName)));
+    await pollRows('the folder\'s own contents are never listed', (rows): boolean => rows.some((text) => text.includes(innerName)));
     const rowsAfterDrillIn = await readRows();
 
     // The way out is not reachable by typing: `..` is a pinned row, not a name the query matches.
@@ -95,7 +95,7 @@ describe('Choosing a folder in the picker', () => {
     // These suites share one Obsidian, so a picker left open is the next suite's first `.prompt`.
     // Ending on the product's own terminal path is a truer close than any synthetic key would be.
     await chooseFirstRow();
-    await pollRows('the folder never opened again', (rows: string[]): boolean => rows.some((text) => text.includes(innerName)));
+    await pollRows('the folder never opened again', (rows): boolean => rows.some((text) => text.includes(innerName)));
     await chooseExactRow(`${innerName}.md`);
     await pollPickerClosed('the picker never closed on the pick');
 
@@ -162,7 +162,7 @@ async function filterTo(query: string): Promise<void> {
     input: { inputSelector: INPUT_SELECTOR, query }
   });
 
-  await pollRows(query ? 'no row ever matched the query' : 'the picker never offered a row', (rows: string[]): boolean => rows.length > 0);
+  await pollRows(query ? 'no row ever matched the query' : 'the picker never offered a row', (rows): boolean => rows.length > 0);
 }
 
 /**

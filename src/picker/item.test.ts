@@ -1,5 +1,3 @@
-import type { App as AppOriginal } from 'obsidian';
-
 import { ensureNonNullable } from '@mnaoumov/typescript-lib/type-guards';
 import { App } from 'obsidian-test-mocks/obsidian';
 import {
@@ -36,7 +34,7 @@ const VAULT_FILES: Record<string, string> = {
   'Legal/Ultra brief.md': 'body'
 };
 
-const app: AppOriginal = App.createConfigured__({ files: VAULT_FILES }).asOriginalType__();
+const app = App.createConfigured__({ files: VAULT_FILES }).asOriginalType__();
 
 interface BuildItemOptions {
   readonly aliases?: string[];

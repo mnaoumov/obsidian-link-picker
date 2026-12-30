@@ -117,12 +117,12 @@ describe('A picker hotkey', () => {
     // Into the folder, so a toggle has something to change.
     await filterTo(folderName);
     await chooseFirstRow();
-    await pollRows('the folder never opened', (rows: string[]): boolean => rows.some((text) => text.includes('Note-')));
+    await pollRows('the folder never opened', (rows): boolean => rows.some((text) => text.includes('Note-')));
 
     // `Alt + 2` shows the plain file.
     // If the key were not consumed, `2` would ALSO reach the search box and filter the list down to whatever contains a `2`.
     await pressHotkey('2');
-    const rowsAfterToggle = await pollRows('the plain file was never offered', (rows: string[]): boolean => rows.some((text) => text.includes('Data-')));
+    const rowsAfterToggle = await pollRows('the plain file was never offered', (rows): boolean => rows.some((text) => text.includes('Data-')));
 
     // `Alt + 1` closes the picker.
     // An unconsumed key then carries on to the editor that regains focus, and types `1` into the note.
@@ -193,7 +193,7 @@ async function filterTo(query: string): Promise<void> {
     input: { inputSelector: INPUT_SELECTOR, query }
   });
 
-  await pollRows('the picker never offered a row', (rows: string[]): boolean => rows.length > 0);
+  await pollRows('the picker never offered a row', (rows): boolean => rows.length > 0);
 }
 
 /**

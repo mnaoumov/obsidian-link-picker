@@ -81,7 +81,7 @@ describe('The `Folders only` control', () => {
 
     await filterTo(folderName);
     await chooseFirstRow();
-    await pollRows('the folder never opened', (rows: string[]): boolean => rows.some((text) => text.includes('Note-')));
+    await pollRows('the folder never opened', (rows): boolean => rows.some((text) => text.includes('Note-')));
     const rowsBeforeToggle = await readRows();
 
     await clickFoldersOnlyControl();
@@ -91,12 +91,12 @@ describe('The `Folders only` control', () => {
     // Here the note is present until the toggle lands, so the predicate really does start out false.
     await pollRows(
       'the notes were never hidden',
-      (rows: string[]): boolean => rows.some((text) => text.includes('Nested-')) && rows.every((text) => !text.includes('Note-'))
+      (rows): boolean => rows.some((text) => text.includes('Nested-')) && rows.every((text) => !text.includes('Note-'))
     );
     const rowsAfterToggle = await readRows();
 
     await clickFoldersOnlyControl();
-    await pollRows('the notes never came back', (rows: string[]): boolean => rows.some((text) => text.includes('Note-')));
+    await pollRows('the notes never came back', (rows): boolean => rows.some((text) => text.includes('Note-')));
     await chooseRow('Note-');
     await pollPickerClosed('the picker never closed on the pick');
 
@@ -191,7 +191,7 @@ async function filterTo(query: string): Promise<void> {
     input: { inputSelector: INPUT_SELECTOR, query }
   });
 
-  await pollRows('the picker never offered a row', (rows: string[]): boolean => rows.length > 0);
+  await pollRows('the picker never offered a row', (rows): boolean => rows.length > 0);
 }
 
 /**

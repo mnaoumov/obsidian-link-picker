@@ -80,11 +80,11 @@ describe('The `Subfolders` control', () => {
     // Into the folder first, so the toggle is exercised where there is a subfolder to reach into.
     await filterTo(folderName);
     await chooseFirstRow();
-    await pollRows('the folder never opened', (rows: string[]): boolean => rows.some((text) => text.includes(deepName)));
+    await pollRows('the folder never opened', (rows): boolean => rows.some((text) => text.includes(deepName)));
     const rowsBeforeToggle = await readRows();
 
     await clickControl('Subfolders');
-    await pollRows('the buried note was never reached', (rows: string[]): boolean => rows.some((text) => text.includes('Buried-')));
+    await pollRows('the buried note was never reached', (rows): boolean => rows.some((text) => text.includes('Buried-')));
     const rowsAfterToggle = await readRows();
 
     await chooseRow('Buried-');
@@ -181,7 +181,7 @@ async function filterTo(query: string): Promise<void> {
     input: { inputSelector: INPUT_SELECTOR, query }
   });
 
-  await pollRows('the picker never offered a row', (rows: string[]): boolean => rows.length > 0);
+  await pollRows('the picker never offered a row', (rows): boolean => rows.length > 0);
 }
 
 /**

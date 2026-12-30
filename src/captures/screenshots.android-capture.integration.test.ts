@@ -342,7 +342,7 @@ async function filterTo(text: string): Promise<void> {
     vaultPath: vaultPath()
   });
 
-  await pollRows('no row was ever offered', (rows: string[]): boolean => rows.length > 0);
+  await pollRows('no row was ever offered', (rows): boolean => rows.length > 0);
   await settle();
 }
 
@@ -391,14 +391,14 @@ async function openPicker(params: OpenPickerParams): Promise<string[]> {
   await filterTo(params.folderQuery);
   await chooseFirstRow();
 
-  await pollRows('the folder never opened', (rows: string[]): boolean => rows.length > 1);
+  await pollRows('the folder never opened', (rows): boolean => rows.length > 1);
   await settle();
 
   if (params.query) {
     await filterTo(params.query);
   }
 
-  return await pollRows('the picker showed nothing to photograph', (rows: string[]): boolean => rows.length > 0);
+  return await pollRows('the picker showed nothing to photograph', (rows): boolean => rows.length > 0);
 }
 
 /**

@@ -357,7 +357,7 @@ async function openPicker(): Promise<void> {
       // Deliberately not awaited: `select` settles only once a control has ended the picker, several host round trips away.
       // The answer is written into the bag whenever that happens, and the promise is kept so it is handled rather than floating.
       bag.pending = record.api.select({ folderPath, prefix })
-        .then((link: string) => {
+        .then((link) => {
           bag.link = link;
         })
         .catch(() => {
