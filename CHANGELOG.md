@@ -1,5 +1,22 @@
 # CHANGELOG
 
+## 1.6.0
+
+This release has 1 new feature, 2 fixes and 1 documentation change. 10 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
+
+### New
+
+- **commands:** add `Request a feature` and `Start a discussion`
+
+### Fixed
+
+- **notices:** name the plugin in the notice about a missing note creator
+- **settings:** never save the defaults over settings that could not be read
+
+### Documentation
+
+- add .env.example with every key of .env
+
 ## 1.5.0
 
 This release has 2 new features and 5 documentation changes. 12 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
