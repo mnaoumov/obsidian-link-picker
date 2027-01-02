@@ -10,7 +10,7 @@ This plugin picks a note the way a file dialog does — you point it at a folder
 
 The notes here are driven by **code buttons** — captioned rectangles like the one below. Clicking one runs the TypeScript inside it and shows the result underneath; the `</>` toggle beside the caption reveals that source. Nothing runs until you click.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Open a scratch note to insert links into
 ---
@@ -43,7 +43,7 @@ That is the whole idea. The notes below take it apart.
 
 When you are finished, this puts the vault back as you found it:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Remove the scratch note and the demo picker
 ---

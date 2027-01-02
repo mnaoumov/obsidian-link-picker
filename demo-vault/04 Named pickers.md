@@ -4,7 +4,7 @@ If you link into `People` twenty times a day, navigating there twenty times is t
 
 ## Try it
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Add an "Insert person" picker scoped to the People folder
 ---
@@ -13,7 +13,7 @@ await require('/demoSetup.ts').addPersonPicker(app);
 
 Manual equivalent: open **Settings → `Link Picker`**, press `+` beside **Pickers**, and fill the page in — name `Insert person`, trigger `@`, folder `Materials/01 Picking a link/People`, prefix `"Person: "`.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Open a scratch note to insert links into
 ---
@@ -84,7 +84,7 @@ Anything richer than those six fields is code, not configuration: validating a n
 
 ## Putting it back
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Remove the scratch note and the demo picker
 ---

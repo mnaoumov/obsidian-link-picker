@@ -4,7 +4,7 @@ Obsidian's own suggester is fuzzy: it scores how well a name resembles what you 
 
 ## Try it
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Open a scratch note to insert links into
 ---
