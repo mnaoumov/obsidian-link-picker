@@ -6,7 +6,7 @@ The `Insert link...` command opens the picker over the whole vault. What you cho
 
 The picker writes at a cursor, so it needs a note being edited rather than read:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Open a scratch note to insert links into
 ---

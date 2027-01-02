@@ -12,7 +12,7 @@ Seventeen templates, and not one of them wanted an edit at a cursor. They wanted
 
 ## What is published
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Ask the plugin what it publishes
 ---
@@ -25,7 +25,7 @@ The version it reports is the **contract** version, not the plugin's. They move 
 
 ## Asking it for a link
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Ask the API for a person link
 ---

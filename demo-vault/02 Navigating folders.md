@@ -4,7 +4,7 @@ Choosing a folder in the picker does not link to it — it opens it. That is the
 
 ## Try it
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Open a scratch note to insert links into
 ---
